@@ -1,0 +1,64 @@
+<!doctype html>
+
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحويل الى سيلسيوس</title>
+
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>محول فهرنهايت الى سيلسيوس</h1>
+    <label for="fInput">أدخل درجة الحرارة بالفهرنهايت (°F)</label>
+    <div class="row">
+      <input id="fInput" type="number" step="any" placeholder="اكتب هنا" aria-label="فهرنهايت" />
+      <button id="convertBtn">حوّل</button>
+    </div><div id="result" class="result" aria-live="polite" hidden>
+  <!-- النتيجة تظهر هنا -->
+</div>
+
+<p class="note small">الصيغة: سيلسيوس = (فهرنهايت − 32) × 5/9. النتيجة مُدوّرة إلى خانتين عشريتين.</p>
+
+  </main>  <script>
+    const fInput = document.getElementById('fInput');
+    const btn = document.getElementById('convertBtn');
+    const result = document.getElementById('result');
+
+    function toCelsius(f){
+      return (f - 32) * 5 / 9;
+    }
+
+    function showResult(text){
+      result.hidden = false;
+      result.textContent = text;
+    }
+
+    function convertAndShow(){
+      const raw = fInput.value;
+      if(raw === ''){
+        showResult('ارجُ إلى الإدخال: لم تُدخل قيمة بالفهرنهايت.');
+        return;
+      }
+      const f = Number(raw);
+      if(Number.isNaN(f)){
+        showResult('قيمة غير صحيحة — أدخل رقمًا صالحًا.');
+        return;
+      }
+      const c = toCelsius(f);
+      const cRounded = Math.round((c + Number.EPSILON) * 100) / 100; // تقريب لرقمين
+      showResult(`${f} °F = ${cRounded} °C`);
+    }
+
+    // حدث الزر
+    btn.addEventListener('click', convertAndShow);
+
+    // تحويل تلقائي عند ضغط Enter
+    fInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') convertAndShow();
+    });
+
+    // تحويل مباشر أثناء الكتابة (اختياري) - عطل التعليق إذا أردت تفعيل التحديث الفوري
+    // fInput.addEventListener('input', convertAndShow);
+  </script></body>
+</html>
